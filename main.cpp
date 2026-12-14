@@ -1,9 +1,10 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 #include "Memory_Game.h"
-#include <iostream>
 #include "Numerical_Game.h"
-
+#include <iostream>
+#include <limits>
+#include "4x4_XO.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -22,27 +23,34 @@ void play_memory() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-    
 
 void play_numerical() {
     auto ui = std::make_shared<NumericalConsoleUI>();
     auto board = std::make_shared<NumericalBoard>();
     auto players = ui->setup_players();
-    
+
     bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
+void playfourbyfour() {
+    auto ui = std::make_shared<fourbyfourConsoleUI>();
+    auto board = std::make_shared<fourbyfourboard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
 
 int main() {
     while (true) {
-        std::cout << "\n==============================\n"
-            << "   FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "2. Numerical Tic-Tac-Toe (Group Game)\n"
-            << "3. Memory X-O (3x3)\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+        std::cout << "\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+            << "             Tic-Tac-Toe game\n"
+            << "'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'\n"
+            << "                                                 \n"
+            << "                  1. Play\n"
+            << "                  0. Exit\n"
+            << "                                                 \n"
+            << "                  Choose: ";
 
         int choice;
         if (!(std::cin >> choice)) {
@@ -51,24 +59,54 @@ int main() {
             continue;
         }
 
-        if (choice == 0) break;
+        if (choice == 0) {
+            break;
+        }
 
-        switch (choice) {
-        case 1:
-            play_xo();
-            break;
-        
-        case 2:
-            play_numerical();
-            break;
+        if (choice == 1) {
+            int gamechoice;
+            std::cout << "\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+                << "                games menu\n"
+                << "'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'\n"
+                << "                                                         \n"
+                << "            1. Classic X-O (3x3)\n"
+                << "            2. Numerical Tic-Tac-Toe (Group Game)\n"
+                << "            3. Memory X-O (3x3)\n"
+                << "            7. 4x4 Tic-Tac-Toe\n"
+                << "            0. back\n"
+                << "                                                         \n"
+                << "            Choose a game: ";
 
-        case 3: 
-             play_memory();
-             break;
-             
-        default:
-            std::cout << "Invalid choice. Try again.\n";
-            break;
+            if (!(std::cin >> gamechoice)) {
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                continue;
+            }
+
+            switch (gamechoice) {
+            case 1:
+                play_xo();
+                break;
+
+            case 2:
+                play_numerical();
+                break;
+
+            case 3:
+                play_memory();
+                break;
+
+            case 7:
+                playfourbyfour();
+                break;
+
+            case 0:
+                break;
+
+            default:
+                std::cout << "Invalid choice. Try again.\n";
+                break;
+            }
         }
     }
     return 0;
