@@ -112,3 +112,4 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> FiveByFiveConsoleUI::setup_pla
     };
 
     return { create_player("Player X", 'X'), create_player("Player O", 'O') };
+}

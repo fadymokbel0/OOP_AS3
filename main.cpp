@@ -5,6 +5,7 @@
 #include <iostream>
 #include <limits>
 #include "4x4_XO.h"
+#include "FiveByFive_Game.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -41,6 +42,15 @@ void playfourbyfour() {
     game.run();
 }
 
+void play_five_by_five() {
+    auto ui = std::make_shared<FiveByFiveConsoleUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
@@ -73,6 +83,7 @@ int main() {
                 << "            2. Numerical Tic-Tac-Toe (Group Game)\n"
                 << "            3. Memory X-O (3x3)\n"
                 << "            7. 4x4 Tic-Tac-Toe\n"
+                << "            5. 5x5 Tic-Tac-Toe\n"
                 << "            0. back\n"
                 << "                                                         \n"
                 << "            Choose a game: ";
@@ -96,10 +107,15 @@ int main() {
                 play_memory();
                 break;
 
+            case 5:
+                play_five_by_five();
+                break;        
+
             case 7:
                 playfourbyfour();
                 break;
 
+            
             case 0:
                 break;
 
