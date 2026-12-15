@@ -7,6 +7,7 @@
 #include "4x4_XO.h"
 #include "FiveByFive_Game.h"
 #include "Word_Game.h"
+#include "PyramidGame.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -61,6 +62,16 @@ void play_word() {
     game.run();
 }
 
+void pyramidgame() {
+    auto ui = std::make_shared<pyramidconsoleUI>();
+    auto board = std::make_shared<pyramidboard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+
 int main() {
     while (true) {
         std::cout << "\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
@@ -89,12 +100,13 @@ int main() {
                 << "                games menu\n"
                 << "'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'\n"
                 << "                                                         \n"
-                << "            1. Classic X-O (3x3)\n"
-                << "            2. Numerical Tic-Tac-Toe (Group Game)\n"
-                << "            3. Memory X-O (3x3)\n"
                 << "            4. Word Tic-Tac-Toe\n"
                 << "            5. 5x5 Tic-Tac-Toe\n"
                 << "            7. 4x4 Tic-Tac-Toe\n"
+                << "            8. Pyramid Tic-Tac-Toe\n"
+                << "            9. Numerical Tic-Tac-Toe\n"
+                << "            10. Memory X-O (3x3)\n"
+                << "            11. Classic X-O (3x3)\n"
                 << "            0. back\n"
                 << "                                                         \n"
                 << "            Choose a game: ";
@@ -106,22 +118,10 @@ int main() {
             }
 
             switch (gamechoice) {
-            case 1:
-                play_xo();
-                break;
-
-            case 2:
-                play_numerical();
-                break;
-
-            case 3:
-                play_memory();
-                break;
-
             case 4:
                 play_word();
                 break;
-
+                
             case 5:
                 play_five_by_five();
                 break;        
@@ -129,8 +129,24 @@ int main() {
             case 7:
                 playfourbyfour();
                 break;
+                
+            case 8:
+                pyramidgame();
+                break;
 
-            
+            case 9:
+                play_numerical();
+                break;
+                
+            case 10:
+                play_memory();
+                break;
+                
+            case 11:
+                play_xo();
+                break;
+                
+
             case 0:
                 break;
 
