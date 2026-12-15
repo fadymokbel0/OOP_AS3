@@ -1,6 +1,5 @@
 #include "4x4_XO.h"
 #include <algorithm>
-#include <cstdlib>
 #include <iostream>
 #include <limits>
 #include <utility>
@@ -117,8 +116,7 @@ fourbyfourConsoleUI::fourbyfourConsoleUI()
 }
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> fourbyfourConsoleUI::setup_players() {
-    auto create_player = [this](const std::string& label, char symbol)
-        -> std::shared_ptr<bgf::Player<char>> {
+    auto create_player = [this](const std::string& label, char symbol)->std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
