@@ -88,12 +88,12 @@ int main() {
                 << "                games menu\n"
                 << "'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'\n"
                 << "                                                         \n"
-                << "            1. Classic X-O (3x3)\n"
-                << "            2. Numerical Tic-Tac-Toe (Group Game)\n"
-                << "            3. Memory X-O (3x3)\n"
-                << "            7. 4x4 Tic-Tac-Toe\n"
                 << "            5. 5x5 Tic-Tac-Toe\n"
+                << "            7. 4x4 Tic-Tac-Toe\n"
                 << "            8. Pyramid Tic-Tac-Toe\n"
+                << "            9. Numerical Tic-Tac-Toe\n"
+                << "            10. Memory X-O (3x3)\n"
+                << "            11. Classic X-O (3x3)\n"
                 << "            0. back\n"
                 << "                                                         \n"
                 << "            Choose a game: ";
@@ -104,19 +104,7 @@ int main() {
                 continue;
             }
 
-            switch (gamechoice) {
-            case 1:
-                play_xo();
-                break;
-
-            case 2:
-                play_numerical();
-                break;
-
-            case 3:
-                play_memory();
-                break;
-
+            switch (gamechoice){
             case 5:
                 play_five_by_five();
                 break;        
@@ -128,6 +116,19 @@ int main() {
             case 8:
                 pyramidgame();
                 break;
+
+            case 9:
+                play_numerical();
+                break;
+                
+            case 10:
+                play_memory();
+                break;
+                
+            case 11:
+                play_xo();
+                break;
+                
 
             case 0:
                 break;
