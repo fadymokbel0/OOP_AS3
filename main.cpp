@@ -6,6 +6,7 @@
 #include <limits>
 #include "4x4_XO.h"
 #include "FiveByFive_Game.h"
+#include "Word_Game.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -51,6 +52,15 @@ void play_five_by_five() {
     game.run();
 }
 
+void play_word() {
+    auto ui = std::make_shared<WordConsoleUI>();
+    auto board = std::make_shared<WordBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
@@ -82,8 +92,9 @@ int main() {
                 << "            1. Classic X-O (3x3)\n"
                 << "            2. Numerical Tic-Tac-Toe (Group Game)\n"
                 << "            3. Memory X-O (3x3)\n"
-                << "            7. 4x4 Tic-Tac-Toe\n"
+                << "            4. Word Tic-Tac-Toe\n"
                 << "            5. 5x5 Tic-Tac-Toe\n"
+                << "            7. 4x4 Tic-Tac-Toe\n"
                 << "            0. back\n"
                 << "                                                         \n"
                 << "            Choose a game: ";
@@ -105,6 +116,10 @@ int main() {
 
             case 3:
                 play_memory();
+                break;
+
+            case 4:
+                play_word();
                 break;
 
             case 5:
