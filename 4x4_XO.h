@@ -20,12 +20,6 @@ public:
 	std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
-class fourbyfourAI : public bgf::Player<char> {
-public:
-	fourbyfourAI(std::string name, char symbol);
-	std::optional<bgf::Move<char>> choose_move() override;
-};
-
 class fourbyfourConsoleUI : public bgf::ConsoleUI<char> {
 public:
 	fourbyfourConsoleUI();
