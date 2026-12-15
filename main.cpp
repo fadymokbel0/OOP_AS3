@@ -6,6 +6,7 @@
 #include <limits>
 #include "4x4_XO.h"
 #include "FiveByFive_Game.h"
+#include "PyramidGame.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -51,6 +52,14 @@ void play_five_by_five() {
     game.run();
 }
 
+void pyramidgame() {
+    auto ui = std::make_shared<pyramidconsoleUI>();
+    auto board = std::make_shared<pyramidboard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
@@ -84,6 +93,7 @@ int main() {
                 << "            3. Memory X-O (3x3)\n"
                 << "            7. 4x4 Tic-Tac-Toe\n"
                 << "            5. 5x5 Tic-Tac-Toe\n"
+                << "            8. Pyramid Tic-Tac-Toe\n"
                 << "            0. back\n"
                 << "                                                         \n"
                 << "            Choose a game: ";
@@ -114,8 +124,11 @@ int main() {
             case 7:
                 playfourbyfour();
                 break;
+                
+            case 8:
+                pyramidgame();
+                break;
 
-            
             case 0:
                 break;
 
