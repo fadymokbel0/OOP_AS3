@@ -50,14 +50,6 @@ void FourInARow_Game() {
     game.run();
 }
 
-void infinity_XO() {
-    auto ui = std::make_shared<InfinityConsoleUI>();
-    auto board = std::make_shared<InfinityBoard>();
-    auto players = ui->setup_players();
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
 void playMisere() {
     auto ui = std::make_shared<MisereConsoleUI>();
     auto board = std::make_shared<MisereBoard>();
@@ -93,6 +85,16 @@ void play_numerical() {
     bgf::GameEngine<int> game(board, players, ui);
     game.run();
 }
+
+void play_infinity() {
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto board = std::make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 
 void playfourbyfour() {
     auto ui = std::make_shared<fourbyfourConsoleUI>();
@@ -147,17 +149,18 @@ int main() {
                 << "                games menu\n"
                 << "'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'-'\n"
                 << "                                                         \n"
-                << "            1. SUS_Game\n"
-                << "            2. FourInARow_Game\n"
+                << "            1. SUS (3x3)\n"
+                << "            2. Four-in-a-Row (6x7)\n"
                 << "            3. 5x5 Tic-Tac-Toe\n"
-                << "            4. playWord\n"
-                << "            5. playMisere\n"
-                << "            6. playDiamond\n"
+                << "            4. Word Tic-Tac-Toe\n"
+                << "            5. Misere Tic-Tac-Toe\n"
+                << "            6. Diamond Tic-Tac-Toe\n"
                 << "            7. 4x4 Tic-Tac-Toe\n"
                 << "            8. Pyramid Tic-Tac-Toe\n"
                 << "            9. Memory X-O (3x3)\n"
                 << "            10. Numerical Tic-Tac-Toe (Group Game)\n"
-                << "            11. Infinity Tic-Tac-Toe\n"
+                << "            11. Classic X-O (3x3)\n"
+                << "            12. Infinity Tic-Tac-Toe (Group Game)\n"
                 << "            0. back\n"
                 << "                                                         \n"
                 << "            Choose a game: ";
@@ -179,10 +182,6 @@ int main() {
 
             case 10:
                 play_numerical();
-                break;
-
-            case 11:
-                infinity_XO();
                 break;
 
             case 9:
@@ -208,6 +207,14 @@ int main() {
                 
             case 8:
                 pyramidgame();
+                break;
+
+            case 11:
+                play_xo();
+                break;
+
+            case 12:
+                play_infinity();
                 break;
 
             case 0:
